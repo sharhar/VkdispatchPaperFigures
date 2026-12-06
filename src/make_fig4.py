@@ -26,5 +26,5 @@ figure_utils.plot_data(
     output_name="fig4_accuracy",
     max_fft_size=512,
     log_y=True,
-    y_label="L2 Mean Error"
+    y_label="Mean Relative L2 Error"
 )

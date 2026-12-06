@@ -123,7 +123,7 @@ test_properties = {
 
     # === VkDispatch family ===
     "vkdispatch_vulkan": TestProperties(
-        name="VkDispatch VK (Fused)",
+        name="vkdispatch VK (Fused)",
         color='#009E73',
         marker='o',
         linestyle='-',
@@ -131,7 +131,7 @@ test_properties = {
         empty=False,
     ),
     "vkdispatch_vulkan_accuracy": TestProperties(
-        name="VkDispatch",
+        name="vkdispatch",
         color='#009E73',
         marker='o',
         linestyle='-',
@@ -139,7 +139,7 @@ test_properties = {
         empty=False,
     ),
     "vkdispatch_naive_vulkan": TestProperties(
-        name="VkDispatch VK (Naive)",
+        name="vkdispatch VK (Naive)",
         color='#009E73',
         marker='o',
         linestyle='--',
@@ -148,7 +148,7 @@ test_properties = {
     ),
 
     "vkdispatch_cuda": TestProperties(
-        name="VkDispatch CU (Fused)",
+        name="vkdispatch CU (Fused)",
         color='#56B4E9',
         marker='o', 
         linestyle='-',
@@ -156,7 +156,7 @@ test_properties = {
         empty=False,
     ),
     "vkdispatch_naive_cuda": TestProperties(
-        name="VkDispatch CU (Naive)",
+        name="vkdispatch CU (Naive)",
         color='#56B4E9',
         marker='o', 
         linestyle='--',
@@ -165,7 +165,7 @@ test_properties = {
     ),
 
     "vkdispatch_opencl": TestProperties(
-        name="VkDispatch CL (Fused)",
+        name="vkdispatch CL (Fused)",
         color='#0072B2',
         marker='o', 
         linestyle='-',
@@ -173,7 +173,7 @@ test_properties = {
         empty=False,
     ),
     "vkdispatch_naive_opencl": TestProperties(
-        name="VkDispatch CL (Naive)",
+        name="vkdispatch CL (Naive)",
         color='#0072B2',
         marker='o', 
         linestyle='--',
@@ -366,18 +366,18 @@ def plot_panel(ax_main,
     ax_main.set_xlabel('FFT Size (N)')
 
     if split_y_axis:
-        ax_main.set_ylabel('Naive Effective Bandwidth (GB/s)')
+        ax_main.set_ylabel('Naive Effective Bandwidth (GiB/s)')
 
         ax2 = ax_main.twinx()
         y_min, y_max = ax_main.get_ylim()
         ax2.set_ylim(y_min * scale_factor, y_max * scale_factor)
-        ax2.set_ylabel('Fused Effective Bandwidth (GB/s)')
+        ax2.set_ylabel('Fused Effective Bandwidth (GiB/s)')
         ax2.grid(False)
     else:
         if y_label is not None:
             ax_main.set_ylabel(y_label)
         else:
-            ax_main.set_ylabel('Effective Bandwidth (GB/s)')
+            ax_main.set_ylabel('Effective Bandwidth (GiB/s)')
 
     configure_axis_ticks(ax_main, all_sizes, show_squared_x)
 
