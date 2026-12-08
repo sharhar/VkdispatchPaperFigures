@@ -448,7 +448,8 @@ def plot_data(test_data: Dict[str, TestDataType],
               show_squared_x: bool = False,
               max_fft_size: int = None,
               log_y: bool = False,
-              y_label: str = None):
+              y_label: str = None,
+              share_y: bool = False):
     plt.style.use('seaborn-v0_8-whitegrid')
         
     plt.rcParams.update({
@@ -497,6 +498,12 @@ def plot_data(test_data: Dict[str, TestDataType],
 
         if panel_title is not None:
             ax_main.set_title(panel_title)
+
+    if share_y and len(axes) > 1:
+        y_mins, y_maxs = zip(*(ax.get_ylim() for ax in axes))
+        shared_ylim = (min(y_mins), max(y_maxs))
+        for ax_main in axes:
+            ax_main.set_ylim(shared_ylim)
 
     handles, labels = sort_legend_from_axes(axes)
     if handles:
